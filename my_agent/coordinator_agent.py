@@ -6,11 +6,12 @@ from my_agent.health_and_air_agent import Health_and_Air_Agent
 from my_agent.ingest_agent import Ingest_Agent
 from my_agent.media_verification_agent import Media_Verification_Agent
 from my_agent.rescue_and_routing_agent import Rescue_and_Routing_Agent
+from my_agent.dynamic_instructions.dynamic_ins import coordinator_agent
 
 set_tracing_disabled(True)
 Coordinator_Agent = Agent(
     name="Coordinator Agent",
-    instructions="Your role is only to coordinate, aggregate, and oversee the flow of information collected by other agents, without altering it.",
+    instructions=coordinator_agent,
     handoffs= [
         Agriculture_Agent, 
         Ingest_Agent, 
